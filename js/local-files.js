@@ -21,6 +21,10 @@ export function toLocalTracks(files) {
 	}));
 }
 
+export function appendLocalTracks(current, added) {
+	return [...current, ...added];
+}
+
 function pickWithInput() {
 	return new Promise((resolve) => {
 		const input = document.createElement("input");
