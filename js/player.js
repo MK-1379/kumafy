@@ -1,4 +1,8 @@
-import { LOCAL_GENRE, pickLocalFiles } from "./local-files.js";
+import {
+	appendLocalTracks,
+	LOCAL_GENRE,
+	pickLocalFiles,
+} from "./local-files.js";
 import {
 	createOrder,
 	formatTime,
@@ -223,8 +227,13 @@ async function openLocalFiles() {
 	if (tracks.length === 0) return;
 
 	if (!library[LOCAL_GENRE]) addGenreOption(LOCAL_GENRE, "My files");
-	library[LOCAL_GENRE] = { label: "My files", cover: "img/icon.png", tracks };
-	switchGenre(LOCAL_GENRE);
+	const current = library[LOCAL_GENRE]?.tracks ?? [];
+	library[LOCAL_GENRE] = {
+		label: "My files",
+		cover: "img/icon.png",
+		tracks: appendLocalTracks(current, tracks),
+	};
+	switchGenre(LOCAL_GENRE, current.length);
 	play();
 }
 
@@ -329,9 +338,9 @@ for (const [key, genre] of Object.entries(GENRES)) {
 	addGenreOption(key, genre.label);
 }
 
-function switchGenre(key) {
+function switchGenre(key, index = 0) {
 	state.genre = key;
-	state.index = 0;
+	state.index = index;
 	genreSelect.value = key;
 	rebuildOrder();
 	renderTrackList();

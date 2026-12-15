@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { parseFileName, toLocalTracks } from "../js/local-files.js";
+import {
+	appendLocalTracks,
+	parseFileName,
+	toLocalTracks,
+} from "../js/local-files.js";
 
 describe("parseFileName", () => {
 	it("removes the extension", () => {
@@ -50,5 +54,20 @@ describe("toLocalTracks", () => {
 
 	it("returns an empty list when nothing was picked", () => {
 		expect(toLocalTracks([])).toEqual([]);
+	});
+});
+
+describe("appendLocalTracks", () => {
+	const first = { src: "kumafy-media://file/1", title: "Uno", artist: "A" };
+	const second = { src: "kumafy-media://file/2", title: "Dos", artist: "B" };
+
+	it("keeps the tracks opened before and adds the new ones at the end", () => {
+		expect(appendLocalTracks([first], [second])).toEqual([first, second]);
+	});
+
+	it("does not modify the current list", () => {
+		const current = [first];
+		appendLocalTracks(current, [second]);
+		expect(current).toEqual([first]);
 	});
 });
