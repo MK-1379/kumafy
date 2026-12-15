@@ -209,6 +209,31 @@ input[type="range"]::-webkit-slider-thumb {
 	text-align: left;
 }
 
+.track-panel::-webkit-scrollbar {
+	width: 6px;
+}
+
+.track-panel::-webkit-scrollbar-track {
+	margin: 8px 0;
+	background: transparent;
+}
+
+.track-panel::-webkit-scrollbar-thumb {
+	border-radius: 3px;
+	background: #444;
+}
+
+.track-panel::-webkit-scrollbar-thumb:hover {
+	background: #757575;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+	.track-panel {
+		scrollbar-width: thin;
+		scrollbar-color: #444 transparent;
+	}
+}
+
 .track-panel ol {
 	list-style: none;
 	margin: 0;

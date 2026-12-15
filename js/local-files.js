@@ -15,14 +15,17 @@ export function parseFileName(fileName) {
 }
 
 export function toLocalTracks(files) {
-	return files.map(({ url, fileName }) => ({
+	return files.map(({ url, fileName, key }) => ({
 		src: url,
+		key: key ?? url,
 		...parseFileName(fileName),
 	}));
 }
 
 export function appendLocalTracks(current, added) {
-	return [...current, ...added];
+	const known = new Set(current.map((track) => track.key));
+	const fresh = added.filter((track) => !known.has(track.key));
+	return [...current, ...fresh];
 }
 
 function pickWithInput() {
@@ -36,6 +39,7 @@ function pickWithInput() {
 				[...input.files].map((file) => ({
 					url: URL.createObjectURL(file),
 					fileName: file.name,
+					key: `${file.name}:${file.size}:${file.lastModified}`,
 				})),
 			);
 		});

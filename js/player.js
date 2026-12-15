@@ -228,12 +228,16 @@ async function openLocalFiles() {
 
 	if (!library[LOCAL_GENRE]) addGenreOption(LOCAL_GENRE, "My files");
 	const current = library[LOCAL_GENRE]?.tracks ?? [];
+	const merged = appendLocalTracks(current, tracks);
 	library[LOCAL_GENRE] = {
 		label: "My files",
 		cover: "img/icon.png",
-		tracks: appendLocalTracks(current, tracks),
+		tracks: merged,
 	};
-	switchGenre(LOCAL_GENRE, current.length);
+	switchGenre(
+		LOCAL_GENRE,
+		merged.findIndex((track) => track.key === tracks[0].key),
+	);
 	play();
 }
 

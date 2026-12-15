@@ -48,8 +48,20 @@ describe("toLocalTracks", () => {
 	it("builds tracks from the picked files", () => {
 		const files = [{ url: "blob:abc", fileName: "intro_theme.mp3" }];
 		expect(toLocalTracks(files)).toEqual([
-			{ src: "blob:abc", title: "intro theme", artist: "Local file" },
+			{
+				src: "blob:abc",
+				key: "blob:abc",
+				title: "intro theme",
+				artist: "Local file",
+			},
 		]);
+	});
+
+	it("keeps the key that identifies the file", () => {
+		const files = [
+			{ url: "blob:abc", fileName: "a.mp3", key: "a.mp3:100:1700000000" },
+		];
+		expect(toLocalTracks(files)[0].key).toBe("a.mp3:100:1700000000");
 	});
 
 	it("returns an empty list when nothing was picked", () => {
@@ -58,8 +70,8 @@ describe("toLocalTracks", () => {
 });
 
 describe("appendLocalTracks", () => {
-	const first = { src: "kumafy-media://file/1", title: "Uno", artist: "A" };
-	const second = { src: "kumafy-media://file/2", title: "Dos", artist: "B" };
+	const first = { key: "kumafy-media://file/1", title: "Uno", artist: "A" };
+	const second = { key: "kumafy-media://file/2", title: "Dos", artist: "B" };
 
 	it("keeps the tracks opened before and adds the new ones at the end", () => {
 		expect(appendLocalTracks([first], [second])).toEqual([first, second]);
@@ -69,5 +81,21 @@ describe("appendLocalTracks", () => {
 		const current = [first];
 		appendLocalTracks(current, [second]);
 		expect(current).toEqual([first]);
+	});
+});
+
+describe("appendLocalTracks with repeated songs", () => {
+	const song = { key: "kumafy-media://file/1", title: "Uno", artist: "A" };
+	const other = { key: "kumafy-media://file/2", title: "Dos", artist: "B" };
+
+	it("does not add a song that is already in the list", () => {
+		expect(appendLocalTracks([song], [{ ...song }])).toEqual([song]);
+	});
+
+	it("adds only the new songs when some are repeated", () => {
+		expect(appendLocalTracks([song], [{ ...song }, other])).toEqual([
+			song,
+			other,
+		]);
 	});
 });
