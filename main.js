@@ -14,6 +14,7 @@ const AUDIO_TYPES = {
 	".aac": "audio/aac",
 };
 const allowedFiles = new Map();
+const idsByPath = new Map();
 let nextFileId = 1;
 let win;
 
@@ -89,8 +90,12 @@ async function openAudioFiles() {
 	if (result.canceled) return [];
 
 	return result.filePaths.map((filePath) => {
-		const id = String(nextFileId++);
-		allowedFiles.set(id, filePath);
+		let id = idsByPath.get(filePath);
+		if (!id) {
+			id = String(nextFileId++);
+			idsByPath.set(filePath, id);
+			allowedFiles.set(id, filePath);
+		}
 		return {
 			url: `${MEDIA_SCHEME}://file/${id}`,
 			fileName: path.basename(filePath),
