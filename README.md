@@ -21,7 +21,7 @@ A compact desktop music player built with Electron and vanilla JavaScript. Pick 
 - Clickable track list
 - Remembers the genre, track, volume, shuffle and repeat between sessions
 - Keyboard shortcuts and media keys, with the current track shown in the Windows media overlay
-- Accessible: real buttons with labels, visible focus, screen reader announcements and reduced motion support
+- Accessible: buttons with labels, visible focus, screen reader announcements and reduced motion support
 - Runs in the browser too, as a web demo on GitHub Pages
 
 ## Keyboard shortcuts
@@ -123,7 +123,7 @@ For a one-off, use the open files button (or press O). To bundle a track with th
 
 ## Ideas for next versions
 
-- Read ID3 tags (real artist, title and cover) from local files
+- Read ID3 tags (artist, title and cover) from local files
 - Keep adding local files instead of replacing the list
 - Builds for macOS and Linux
 - Automatic updates
